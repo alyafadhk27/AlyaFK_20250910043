@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri Foto Alumni UNIKU</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: white;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: green;
+        }
+        .gallery {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .gallery img {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+        /* Tampilan Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        .modal-content {
+            position: relative;
+            margin: 5% auto;
+            width: 80%;
+            max-width: 600px;
+        }
+        .modal-content img {
+            width: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+        .close {
+            position: absolute;
+            top: -35px;
+            right: 0;
+            color: white;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>Galeri Foto Alumni UNIKU</h1>
+    <p>Klik foto untuk melihat gambar lebih besar.</p>
+    <!-- Galeri Foto -->
+    <div class="gallery">
+        <img src="img/alumni1.jpg" alt="Foto Alumni 1">
+        <img src="img/alumni2.jpg" alt="Foto Alumni 2">
+        <img src="img/alumni3.jpg" alt="Foto Alumni 3">
+        <img src="img/alumni4.jpg" alt="Foto Alumni 4">
+    </div>
+    <!-- Modal -->
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <img id="modalImage" src="" alt="Foto Alumni">
+        </div>
+    </div>
+    <!-- Library jQuery -->
+    <script src="jquery-3.7.1.min.js"></script>
+    <!-- File JavaScript -->
+    <script src="Tugas_05.js"></script>
+</body>
+</html>

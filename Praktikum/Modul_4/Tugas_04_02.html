@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Alumni</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f4f6f9;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        #searchInput {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+        .alumni-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+        .alumni-card {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            transition: 0.3s;
+        }
+        .alumni-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+        }
+        .alumni-card h3 {
+            color: #2455a4;
+        }
+        #jumlahAlumni {
+            color: #555;
+        }
+        #noResult {
+            text-align: center;
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>Data Alumni</h1>
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Cari nama atau jurusan alumni..."
+    >
+    <p id="jumlahAlumni"></p>
+    <div id="alumniContainer" class="alumni-container"></div>
+    <p id="noResult" hidden>
+        Data alumni tidak ditemukan.
+    </p>
+    <script>
+        const namaAlumni = [
+            "Alya Fadhilah", "Budi Santoso", "Citra Lestari",
+            "Dimas Pratama", "Eka Putri", "Fajar Ramadhan",
+            "Gita Maharani", "Hendra Wijaya", "Indah Permata",
+            "Joko Susilo", "Kania Safitri", "Lukman Hakim",
+            "Maya Anggraini", "Nanda Saputra", "Oki Setiawan",
+            "Putri Amelia", "Qori Azzahra", "Rizky Firmansyah",
+            "Salsa Nuraini", "Tegar Prakoso", "Umar Farhan",
+            "Vina Oktavia", "Wahyu Hidayat", "Xavier Adrian",
+            "Yuni Kartika", "Zahra Ramadhani",
+            "Andi Kurniawan", "Bella Novita", "Candra Wijaya",
+            "Dewi Anggraini", "Eko Prasetyo", "Fitri Handayani",
+            "Galih Nugraha", "Hani Safira", "Ilham Maulana",
+            "Jihan Nabila", "Kevin Alexander", "Laras Puspita",
+            "Miko Saputra", "Nia Aprilia", "Oscar Pratama",
+            "Pandu Wijaya", "Rani Amelia", "Surya Dharma",
+            "Tania Putri", "Udin Kurnia", "Vera Anggraini",
+            "Wildan Hakim", "Yusuf Akbar", "Zaki Ramadhan",
+            "Anisa Putri", "Bagas Pratama", "Cindy Amelia",
+            "Dani Firmansyah", "Elsa Maharani", "Fikri Hidayat",
+            "Grace Natalia", "Hasan Basri", "Intan Permata",
+            "Jefri Kurniawan", "Kiki Amelia", "Lina Marlina",
+            "Maman Suherman", "Niko Saputra", "Olivia Putri",
+            "Pasha Aditya", "Qila Ramadhani", "Rafa Pratama",
+            "Siti Nurhaliza", "Tio Firmansyah", "Ulya Safitri",
+            "Vicky Pratama", "Wulan Sari", "Yogi Kurniawan",
+            "Zahira Putri", "Arif Setiawan", "Bunga Lestari",
+            "Chandra Putra", "Dinda Safitri", "Erwin Saputra",
+            "Fina Amelia", "Gilang Ramadhan", "Hilda Permata",
+            "Irfan Maulana", "Jessica Putri", "Kamal Hidayat",
+            "Luthfi Hakim", "Melati Sari", "Naufal Akbar",
+            "Oktavia Putri", "Prasetyo Nugraha", "Riska Amelia",
+            "Sandi Wijaya", "Tiara Maharani", "Usman Ali",
+            "Vania Putri", "Wira Saputra", "Yudha Pratama",
+            "Zahra Amelia"
+        ];
+        const jurusan = [
+            "Sistem Informasi",
+            "Teknik Informatika",
+            "Manajemen Informatika",
+            "Akuntansi",
+            "Manajemen"
+        ];
+        // Membuat 100 data alumni
+        const alumni = namaAlumni.map((nama, index) => ({
+            id: index + 1,
+            nama: nama,
+            jurusan: jurusan[index % jurusan.length]
+        }));
+        const container = document.getElementById("alumniContainer");
+        const searchInput = document.getElementById("searchInput");
+        const noResult = document.getElementById("noResult");
+        const jumlahAlumni = document.getElementById("jumlahAlumni");
+        // Fungsi menampilkan data alumni
+        function tampilkanAlumni(data) {
+            container.innerHTML = "";
+            data.forEach(function(item) {
+                const card = document.createElement("div");
+                card.className = "alumni-card";
+                card.innerHTML = `
+                    <h3>${item.nama}</h3>
+                    <p>ID Alumni: ${item.id}</p>
+                    <p>Jurusan: ${item.jurusan}</p>
+                `;
+                container.appendChild(card);
+            });
+            jumlahAlumni.textContent =
+                `Menampilkan ${data.length} dari 100 alumni`;
+            noResult.hidden = data.length !== 0;
+        }
+        // Fitur pencarian nama atau jurusan
+        searchInput.addEventListener("input", function() {
+            const keyword = searchInput.value.toLowerCase().trim();
+            const hasilPencarian = alumni.filter(function(item) {
+                return (
+                    item.nama.toLowerCase().includes(keyword) ||
+                    item.jurusan.toLowerCase().includes(keyword)
+                );
+            });
+            tampilkanAlumni(hasilPencarian);
+        });
+        // Menampilkan seluruh data pertama kali
+        tampilkanAlumni(alumni);
+    </script>
+</body>
+</html>
